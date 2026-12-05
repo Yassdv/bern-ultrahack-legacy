@@ -1,0 +1,78 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+jobs:
+  # Unit tests, static analysis and formatting of the code that doesn't need the game (Linux, fast).
+  checks:
+    name: Tests and checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y clang-format-18 clang-tidy-18
+
+      - name: Build tests
+        run: |
+          cmake -S tests -B build-tests -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-tests -j4
+
+      - name: Run tests
+        run: ctest --test-dir build-tests --output-on-failure
+
+      - name: Static analysis
+        run: clang-tidy-18 -p build-tests src/core/Hack.cpp src/core/Rules.cpp src/modules/replay/ReplayFormat.cpp
+
+      - name: Formatting
+        run: clang-format-18 --dry-run --Werror $(grep -v '^#' .format-files)
+
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - name: Windows
+          os: windows-latest
+
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          combine: true
+          target: ${{ matrix.config.target }}
+
+  package:
+    name: Package builds
+    runs-on: ubuntu-latest
+    needs: ['checks', 'build']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+
+      # Release notes = the newest section of CHANGELOG.md
+      - name: Release notes
+        run: |
+          awk '/^## /{n++} n==1' CHANGELOG.md > release-notes.md
+          echo "VERSION=$(jq -r .version mod.json)" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Bern Ultrahack ${{ env.VERSION }}
+          path: |
+            ${{ steps.build.outputs.build-output }}
+            release-notes.md

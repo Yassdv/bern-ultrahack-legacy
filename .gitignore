@@ -1,0 +1,21 @@
+build/
+.cache/
+.vscode/
+.idea/
+out/
+
+# Publication preparation: private state and generated outputs
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+*.log
+*.geode
+*.dll
+*.exe
+build*/
+_checks/
+_audit/

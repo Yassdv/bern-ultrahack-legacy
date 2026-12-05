@@ -1,0 +1,8 @@
+# Files kept in clang-format style (CI checks them). Add each file here once it is rewritten or formatted.
+src/core/Hack.cpp
+src/core/Hack.hpp
+src/core/Rules.cpp
+src/core/Rules.hpp
+src/modules/replay/ReplayFormat.cpp
+tests/*.cpp
+tests/*.hpp

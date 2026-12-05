@@ -1,0 +1,9 @@
+# Checked in CI on the code the unit tests build (no game headers needed).
+Checks: >
+  bugprone-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -performance-enum-size
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/src/.*'

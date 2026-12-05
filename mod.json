@@ -1,0 +1,25 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "yassdv.bern-ultrahack",
+	"name": "Bern Ultrahack",
+	"version": "v2.0.0-beta.1",
+	"developer": "Yassdv",
+	"description": "Open-source mod menu: categories, search, themes, keybinds and Safe Mode.",
+	"links": {
+		"source": "https://github.com/Yassdv/Yassdv"
+	},
+	"tags": [
+		"cheat",
+		"gameplay",
+		"utility",
+		"interface"
+	],
+	"resources": {
+		"files": [
+			"resources/fonts/*.ttf"
+		]
+	}
+}

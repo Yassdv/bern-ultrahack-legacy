@@ -1,0 +1,31 @@
+# Bern Ultrahack style: 4 spaces, attached braces, indented namespaces, short one-liners allowed.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+NamespaceIndentation: All
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Empty
+AllowShortLambdasOnASingleLine: All
+AlwaysBreakTemplateDeclarations: Yes
+BreakBeforeBinaryOperators: NonAssignment
+ContinuationIndentWidth: 4
+Cpp11BracedListStyle: false
+PointerAlignment: Left
+SpaceAfterCStyleCast: true
+SortIncludes: Never
+IncludeBlocks: Preserve
+FixNamespaceComments: false
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
+AlignTrailingComments: true
+BinPackArguments: true
+BinPackParameters: true
+InsertBraces: false
+IndentCaseLabels: true
+# Geode's hook macro reads like a class name
+Macros:
+  - "$modify(name, base)=name : public base"

@@ -1,0 +1,14 @@
+{
+  "commit": "123a61003ace1060743c132aacab7de6af5ec8ff",
+  "historicalAuthorDate": "2026-10-26T12:21:47Z",
+  "subject": "Stage 0 of 2.0: unit tests, static analysis, formatting, beta CI (v2.0.0-beta.1)",
+  "archiveSha256": "f9b4dc2f2f21fe57ade8da3324f07ae6caa0be2e2890f2eb7cce6ab7c611b0b8",
+  "snapshotPreparedOn": "2026-12-05",
+  "publicationStatus": "not-published",
+  "sourceImplementationModified": false,
+  "packagingChanges": [
+    "README preserved as docs/HISTORICAL_README.md and replaced by archive guidance",
+    "Old CI moved to docs/legacy-ci/*.reference to prevent automatic execution",
+    "Added ignore rules, archive status, provenance and publication notices"
+  ]
+}
